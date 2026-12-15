@@ -1,22 +1,27 @@
 table fact_condition
+	lineageTag: a8f6855f-058c-4b4d-817c-917db45fe9f6
 
 	column year
 		dataType: int64
+		lineageTag: 8e81cb4e-903f-45a4-aa18-0319fa95bef6
 		summarizeBy: none
 		sourceColumn: year
 
 	column member_id
 		dataType: string
+		lineageTag: e6a5084f-db24-401c-bd3d-86d3ccab2e75
 		summarizeBy: none
 		sourceColumn: member_id
 
 	column condition
 		dataType: string
+		lineageTag: c5352650-02e4-463f-94c2-3a92b863fc85
 		summarizeBy: none
 		sourceColumn: condition
 
 	column total_paid
 		dataType: double
+		lineageTag: 55a89dca-5198-48d7-bbc1-df641defd1da
 		summarizeBy: none
 		sourceColumn: total_paid
 
@@ -27,3 +32,4 @@ table fact_condition
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_condition.parquet"))
 				in
 				    Source
+

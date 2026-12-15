@@ -1,59 +1,75 @@
 table fact_readmission
+	lineageTag: 23e51a97-7607-4301-b0ce-35c0da4fbbea
 
 	column claim_id
 		dataType: string
+		lineageTag: 78a3a4f7-5e93-4506-b7e0-0d7902a40331
 		summarizeBy: none
 		sourceColumn: claim_id
 
 	column member_id
 		dataType: string
+		lineageTag: 9694c9cd-b8fc-4a83-94f2-c56e7ddaaf31
 		summarizeBy: none
 		sourceColumn: member_id
 
 	column year
 		dataType: int64
+		lineageTag: 9e73bfaa-2f8b-4e45-bd12-8eddb42d9818
 		summarizeBy: none
 		sourceColumn: year
 
 	column admit_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: d23d13bd-2a37-4db0-ad0d-a4158099f197
 		summarizeBy: none
 		sourceColumn: admit_date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column discharge_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: bea370fe-bbac-4c54-a246-22bbf7acd9ed
 		summarizeBy: none
 		sourceColumn: discharge_date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column length_of_stay
 		dataType: int64
+		lineageTag: 8d914347-afe4-4d88-9b75-2c63102e192e
 		summarizeBy: none
 		sourceColumn: length_of_stay
 
 	column paid
 		dataType: double
+		lineageTag: b5ed512d-266e-428b-a3e9-b89c48f2a5f4
 		summarizeBy: none
 		sourceColumn: paid
 
 	column drg
 		dataType: string
+		lineageTag: a00a26af-d05a-411a-b653-e7f3ac3decff
 		summarizeBy: none
 		sourceColumn: drg
 
 	column primary_dx
 		dataType: string
+		lineageTag: ff1da042-efc2-4fa1-8fb1-1fab69d80b25
 		summarizeBy: none
 		sourceColumn: primary_dx
 
 	column dx_chapter
 		dataType: string
+		lineageTag: 4c86b45b-25fa-41be-b955-4df74fa85367
 		summarizeBy: none
 		sourceColumn: dx_chapter
 
 	column readmitted_30d
 		dataType: int64
+		lineageTag: 5e63f85e-b1f8-409d-a20e-e1e2c24e97d1
 		summarizeBy: none
 		sourceColumn: readmitted_30d
 
@@ -64,3 +80,4 @@ table fact_readmission
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_readmission.parquet"))
 				in
 				    Source
+

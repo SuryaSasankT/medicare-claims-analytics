@@ -1,47 +1,57 @@
 table fact_high_cost
+	lineageTag: e68a2d1d-3124-4ad4-a55a-8cc5fd3cbb56
 
 	column member_id
 		dataType: string
+		lineageTag: 0a315040-3140-4eae-a92f-dcd8c4fed8a0
 		summarizeBy: none
 		sourceColumn: member_id
 
 	column age_band
 		dataType: string
+		lineageTag: 9c1a8aaa-33de-4855-94a5-8c1d89e3f769
 		summarizeBy: none
 		sourceColumn: age_band
 
 	column sex
 		dataType: string
+		lineageTag: ec8a7ef9-45cc-4c82-8b10-f9e6cffc5b30
 		summarizeBy: none
 		sourceColumn: sex
 
 	column chronic_count
 		dataType: int64
+		lineageTag: 9c9d4602-6ab8-4085-a232-10e94a383a28
 		summarizeBy: none
 		sourceColumn: chronic_count
 
 	column paid_2009
 		dataType: double
+		lineageTag: 867506ec-fe17-4f3e-ac07-b8da8e04cc3b
 		summarizeBy: none
 		sourceColumn: paid_2009
 
 	column paid_2010
 		dataType: double
+		lineageTag: b5c34285-a6bb-4ed4-86e7-6fb2ca965a34
 		summarizeBy: none
 		sourceColumn: paid_2010
 
 	column high_cost_2010
 		dataType: int64
+		lineageTag: c5788665-adc2-4176-af06-762d76ff89d8
 		summarizeBy: none
 		sourceColumn: high_cost_2010
 
 	column risk_score
 		dataType: double
+		lineageTag: 5c59446a-0a14-4182-86a0-1d7290dde8b7
 		summarizeBy: none
 		sourceColumn: risk_score
 
 	column risk_decile
 		dataType: int64
+		lineageTag: f0069038-2bdb-4846-8007-3c358f1e0a34
 		summarizeBy: none
 		sourceColumn: risk_decile
 
@@ -52,3 +62,4 @@ table fact_high_cost
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_high_cost.parquet"))
 				in
 				    Source
+

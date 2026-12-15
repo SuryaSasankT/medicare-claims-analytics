@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref cultureInfo en-US
+annotation PBI_QueryOrder = ["_Measures","fact_member_year","fact_claims_month","fact_rx_month","fact_adherence","fact_readmission","fact_condition","fact_high_cost","dim_year","dim_date","dim_state","dim_age_band","dim_sex","dim_spend_tier","model_metrics","feature_importance","DataFolder"]
 
 ref table _Measures
 ref table fact_member_year
@@ -29,3 +29,6 @@ ref table dim_sex
 ref table dim_spend_tier
 ref table model_metrics
 ref table feature_importance
+
+ref cultureInfo en-US
+

@@ -1,53 +1,66 @@
 table fact_claims_month
+	lineageTag: abc47394-518c-4fe8-a8c8-eabc6326fee6
 
 	column month
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 1ff551f1-c892-4405-ac74-a28bb56559e9
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column setting
 		dataType: string
+		lineageTag: eb005f76-6414-4ec0-9ea3-a9d02e264ce4
 		summarizeBy: none
 		sourceColumn: setting
 
 	column dx_chapter
 		dataType: string
+		lineageTag: 12b12092-897c-4df6-b93e-855b77eab368
 		summarizeBy: none
 		sourceColumn: dx_chapter
 
 	column state_code
 		dataType: string
+		lineageTag: bd6d724c-4d63-43fe-afd4-396f16285bdc
 		summarizeBy: none
 		sourceColumn: state_code
 
 	column age_band
 		dataType: string
+		lineageTag: 102b0665-aff6-4277-8a5d-519cc72b542b
 		summarizeBy: none
 		sourceColumn: age_band
 
 	column sex
 		dataType: string
+		lineageTag: 38a34e43-9d96-49d3-815d-83c99c090f2f
 		summarizeBy: none
 		sourceColumn: sex
 
 	column claims
 		dataType: int64
+		lineageTag: dc928418-f75f-44b1-9880-4041e9e25cc5
 		summarizeBy: none
 		sourceColumn: claims
 
 	column members
 		dataType: int64
+		lineageTag: f443bc5d-3ce3-42ce-802a-f7b5d1742d26
 		summarizeBy: none
 		sourceColumn: members
 
 	column paid
 		dataType: double
+		lineageTag: 4deafde8-c773-4add-bdb4-6a923c7548ae
 		summarizeBy: none
 		sourceColumn: paid
 
 	column member_resp
 		dataType: double
+		lineageTag: a461c04a-76f8-423e-ba46-1abc913be1f1
 		summarizeBy: none
 		sourceColumn: member_resp
 
@@ -58,3 +71,4 @@ table fact_claims_month
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_claims_month.parquet"))
 				in
 				    Source
+

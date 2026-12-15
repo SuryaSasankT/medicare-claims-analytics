@@ -1,187 +1,229 @@
 table fact_member_year
+	lineageTag: 6f4e60e0-6549-43d9-b953-7e7462c93366
 
 	column year
 		dataType: int64
+		lineageTag: 082e768f-ffa7-49ca-bd0e-3c8256392dc2
 		summarizeBy: none
 		sourceColumn: year
 
 	column member_id
 		dataType: string
+		lineageTag: 2e1a4af4-8bce-45f9-9adb-11113393706a
 		summarizeBy: none
 		sourceColumn: member_id
 
 	column age
 		dataType: int64
+		lineageTag: d8958c3c-56aa-4e74-8f73-4ef34aab476a
 		summarizeBy: none
 		sourceColumn: age
 
 	column age_band
 		dataType: string
+		lineageTag: 17267d71-8944-4a3e-b023-aae7f4a7656a
 		summarizeBy: none
 		sourceColumn: age_band
 
 	column sex
 		dataType: string
+		lineageTag: 5c3109fc-8c56-4c87-a4ee-40cf6a06d4be
 		summarizeBy: none
 		sourceColumn: sex
 
 	column race
 		dataType: string
+		lineageTag: ff6e8495-c32f-4d24-ba47-9aaf5e1d036f
 		summarizeBy: none
 		sourceColumn: race
 
 	column state_code
 		dataType: string
+		lineageTag: 489978ca-6eba-4200-93c2-07e4ac34b04d
 		summarizeBy: none
 		sourceColumn: state_code
 
 	column esrd
 		dataType: int64
+		lineageTag: 13be4076-1990-4cd0-b90b-114fb9b866df
 		summarizeBy: none
 		sourceColumn: esrd
 
 	column died_in_year
 		dataType: int64
+		lineageTag: 078fb582-bb07-4db6-8c51-b06e6ed3e16c
 		summarizeBy: none
 		sourceColumn: died_in_year
 
 	column medical_months
 		dataType: int64
+		lineageTag: b8a98afa-8904-4607-9593-cf25a2427bf3
 		summarizeBy: none
 		sourceColumn: medical_months
 
 	column rx_months
 		dataType: int64
+		lineageTag: 3861b714-48ce-44f0-92ef-6bfbb3de98ca
 		summarizeBy: none
 		sourceColumn: rx_months
 
 	column hmo_months
 		dataType: int64
+		lineageTag: c98769b8-9194-401d-87dc-387b09ba6ca9
 		summarizeBy: none
 		sourceColumn: hmo_months
 
 	column chronic_count
 		dataType: int64
+		lineageTag: 36b30c49-12cd-4d19-87e0-60c5d49e5d37
 		summarizeBy: none
 		sourceColumn: chronic_count
 
 	column sp_alzhdmta
 		dataType: int64
+		lineageTag: 104779b0-c531-4c2e-8059-443c2fcebdbc
 		summarizeBy: none
 		sourceColumn: sp_alzhdmta
 
 	column sp_chf
 		dataType: int64
+		lineageTag: ac687ae5-2590-467a-9e48-c6234e5b618f
 		summarizeBy: none
 		sourceColumn: sp_chf
 
 	column sp_chrnkidn
 		dataType: int64
+		lineageTag: c444f695-17c8-4ff3-b514-f33ef2822d40
 		summarizeBy: none
 		sourceColumn: sp_chrnkidn
 
 	column sp_cncr
 		dataType: int64
+		lineageTag: 46a1c49b-25e7-41ac-b07e-7dc0372fa605
 		summarizeBy: none
 		sourceColumn: sp_cncr
 
 	column sp_copd
 		dataType: int64
+		lineageTag: 9ab01314-f650-45e9-96fe-c6986fb761a3
 		summarizeBy: none
 		sourceColumn: sp_copd
 
 	column sp_depressn
 		dataType: int64
+		lineageTag: 520ecf5e-d046-4f7c-bd12-ea49956919da
 		summarizeBy: none
 		sourceColumn: sp_depressn
 
 	column sp_diabetes
 		dataType: int64
+		lineageTag: 5dc87576-fa52-44dc-9220-b08f8a921dbd
 		summarizeBy: none
 		sourceColumn: sp_diabetes
 
 	column sp_ischmcht
 		dataType: int64
+		lineageTag: afa309df-5487-46b9-ba35-211a681f97fd
 		summarizeBy: none
 		sourceColumn: sp_ischmcht
 
 	column sp_osteoprs
 		dataType: int64
+		lineageTag: 903ae4e4-c275-4de2-ad57-1e8622d5dc56
 		summarizeBy: none
 		sourceColumn: sp_osteoprs
 
 	column sp_ra_oa
 		dataType: int64
+		lineageTag: 6d04c9b8-d690-43ef-a6de-412430bd6c4b
 		summarizeBy: none
 		sourceColumn: sp_ra_oa
 
 	column sp_strketia
 		dataType: int64
+		lineageTag: ecc48b7f-a57e-4499-9853-05187f4b930f
 		summarizeBy: none
 		sourceColumn: sp_strketia
 
 	column ip_paid
 		dataType: double
+		lineageTag: 6725df07-eabe-4195-bfa3-cdee6fc820e6
 		summarizeBy: none
 		sourceColumn: ip_paid
 
 	column op_paid
 		dataType: double
+		lineageTag: 8c365617-56de-4e17-8ef3-1d48bccfc672
 		summarizeBy: none
 		sourceColumn: op_paid
 
 	column prof_paid
 		dataType: double
+		lineageTag: 81b22212-4f1a-42b4-9f13-acb4f15dd5ca
 		summarizeBy: none
 		sourceColumn: prof_paid
 
 	column rx_paid
 		dataType: double
+		lineageTag: 8430eb85-547e-4d4b-88c5-f0ed8246d0f6
 		summarizeBy: none
 		sourceColumn: rx_paid
 
 	column medical_paid
 		dataType: double
+		lineageTag: 96fd3165-e0ef-4cfb-ae40-25991d19ffde
 		summarizeBy: none
 		sourceColumn: medical_paid
 
 	column total_paid
 		dataType: double
+		lineageTag: eda0b3d5-b0b3-417d-a357-b42a5189efb4
 		summarizeBy: none
 		sourceColumn: total_paid
 
 	column ip_stays
 		dataType: int64
+		lineageTag: 318de341-7260-44ac-a711-8b5cbf43b75b
 		summarizeBy: none
 		sourceColumn: ip_stays
 
 	column ed_visits
 		dataType: int64
+		lineageTag: be4b0f76-ed2a-413d-ad4e-2f669f66eb67
 		summarizeBy: none
 		sourceColumn: ed_visits
 
 	column prof_claims
 		dataType: int64
+		lineageTag: 0b03fc9d-5623-4187-a136-63d31583c11f
 		summarizeBy: none
 		sourceColumn: prof_claims
 
 	column rx_fills
 		dataType: int64
+		lineageTag: 4f59255a-21aa-467c-bad3-fa4c013f0f33
 		summarizeBy: none
 		sourceColumn: rx_fills
 
 	column index_stays
 		dataType: int64
+		lineageTag: fbab85f1-e448-476d-8c37-10f6ee955cff
 		summarizeBy: none
 		sourceColumn: index_stays
 
 	column readmissions
-		dataType: int64
-		summarizeBy: none
+		dataType: double
+		lineageTag: c5fe8f1c-0a26-4f96-8260-92de370b449d
+		summarizeBy: sum
 		sourceColumn: readmissions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column spend_tier
 		dataType: string
+		lineageTag: a2254881-f523-4090-8fa1-95bcba00884a
 		summarizeBy: none
 		sourceColumn: spend_tier
 
@@ -192,3 +234,4 @@ table fact_member_year
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_member_year.parquet"))
 				in
 				    Source
+

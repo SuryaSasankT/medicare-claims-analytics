@@ -1,32 +1,39 @@
 table fact_adherence
+	lineageTag: 21104c70-9b9e-463d-801a-93edfa033aac
 
 	column member_id
 		dataType: string
+		lineageTag: 0e132684-bb10-4d15-92d4-ead523a03352
 		summarizeBy: none
 		sourceColumn: member_id
 
 	column year
 		dataType: int64
+		lineageTag: cbbbfe96-7292-48ec-87f4-4eac2e1e3d2f
 		summarizeBy: none
 		sourceColumn: year
 
 	column drug_class
 		dataType: string
+		lineageTag: d726f635-8366-4079-b012-bd62f14a8e02
 		summarizeBy: none
 		sourceColumn: drug_class
 
 	column fills
 		dataType: int64
+		lineageTag: 3022cdbd-054d-4420-a880-48e756f0ed84
 		summarizeBy: none
 		sourceColumn: fills
 
 	column pdc
 		dataType: double
+		lineageTag: a739c9f2-81f3-472a-aa91-280efe5cf2b4
 		summarizeBy: none
 		sourceColumn: pdc
 
 	column adherent
 		dataType: int64
+		lineageTag: 4d509d60-7f10-4631-9c36-327b78e6d7a0
 		summarizeBy: none
 		sourceColumn: adherent
 
@@ -37,3 +44,4 @@ table fact_adherence
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_adherence.parquet"))
 				in
 				    Source
+

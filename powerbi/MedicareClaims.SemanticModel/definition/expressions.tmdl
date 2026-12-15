@@ -1,3 +1,5 @@
 expression DataFolder = "C:\medicare-claims-analytics\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e6c81647-2350-4078-9f1a-f65e8ca3a660
 
 	annotation PBI_ResultType = Text
+

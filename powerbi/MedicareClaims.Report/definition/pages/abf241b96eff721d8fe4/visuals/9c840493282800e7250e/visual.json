@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_condition.condition",
               "nativeQueryRef": "condition",
+              "active": true,
               "displayName": "Chronic condition"
             }
           ]

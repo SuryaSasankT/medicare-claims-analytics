@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_year.year_label",
               "nativeQueryRef": "year_label",
+              "active": true,
               "displayName": "Year"
             }
           ]

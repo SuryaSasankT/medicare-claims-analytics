@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_adherence.drug_class",
               "nativeQueryRef": "drug_class",
+              "active": true,
               "displayName": "Measure class"
             }
           ]

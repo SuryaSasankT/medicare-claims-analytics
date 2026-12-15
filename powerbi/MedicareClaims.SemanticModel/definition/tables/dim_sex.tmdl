@@ -1,7 +1,9 @@
 table dim_sex
+	lineageTag: ef0e9735-ab27-4fb8-8992-20cefa898089
 
 	column sex
 		dataType: string
+		lineageTag: 72c698b7-35ab-40c0-a090-6f6db3c89dd6
 		summarizeBy: none
 		sourceColumn: sex
 
@@ -12,3 +14,4 @@ table dim_sex
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_sex.parquet"))
 				in
 				    Source
+

@@ -1,119 +1,158 @@
 table _Measures
+	lineageTag: 9e22bfe3-c6ab-44f2-af42-d41e2a93ad3f
 
-	measure 'Members' = DISTINCTCOUNT(fact_member_year[member_id])
+	measure Members = DISTINCTCOUNT(fact_member_year[member_id])
 		formatString: #,0
+		lineageTag: 1626dae9-08f9-4b1f-96d4-308aa4a82127
 
 	measure 'Member Months' = SUM(fact_member_year[medical_months])
 		formatString: #,0
+		lineageTag: 47a511b9-4aba-482e-b131-f47c4279694f
 
 	measure 'Rx Member Months' = SUM(fact_member_year[rx_months])
 		formatString: #,0
+		lineageTag: 9e7859d2-d4c7-4904-a70a-8f8d53a26131
 
 	measure 'Total Paid' = SUM(fact_member_year[total_paid])
 		formatString: $#,0
+		lineageTag: b40410f2-4902-4ac9-b380-71208a1b3760
 
 	measure 'Medical Paid' = SUM(fact_member_year[medical_paid])
 		formatString: $#,0
+		lineageTag: 8f0ee57a-e4b6-4b3e-a3e3-a540d7e6ced4
 
 	measure 'Rx Paid' = SUM(fact_member_year[rx_paid])
 		formatString: $#,0
+		lineageTag: 17f43fc8-0d36-47cc-bcd1-1d50f0da5445
 
 	measure 'Medical PMPM' = DIVIDE([Medical Paid], [Member Months])
 		formatString: $#,0.00
+		lineageTag: eacff6f0-85be-4c6c-b290-16289b9b8c2e
 
 	measure 'Inpatient PMPM' = DIVIDE(SUM(fact_member_year[ip_paid]), [Member Months])
 		formatString: $#,0.00
+		lineageTag: bb3a2c08-e854-4b4f-85bf-ba31c865b1fd
 
 	measure 'Outpatient PMPM' = DIVIDE(SUM(fact_member_year[op_paid]), [Member Months])
 		formatString: $#,0.00
+		lineageTag: 93c93821-eee2-4547-beb8-9ae021767edd
 
 	measure 'Professional PMPM' = DIVIDE(SUM(fact_member_year[prof_paid]), [Member Months])
 		formatString: $#,0.00
+		lineageTag: ff33b65d-89a8-4fca-890e-fd4420044ed4
 
 	measure 'Rx PMPM' = DIVIDE([Rx Paid], [Rx Member Months])
 		formatString: $#,0.00
+		lineageTag: 2a659d96-ce13-4d9b-9b73-cf12817eff90
 
 	measure 'Admits per 1,000' = DIVIDE(SUM(fact_member_year[ip_stays]) * 12000, [Member Months])
 		formatString: #,0.0
+		lineageTag: f0a52ad0-a300-4854-9297-92b178855736
 
 	measure 'ED Visits per 1,000' = DIVIDE(SUM(fact_member_year[ed_visits]) * 12000, [Member Months])
 		formatString: #,0.0
+		lineageTag: 4d331e9e-e8b8-450c-bbc4-a4b22b53696a
 
 	measure 'Avg Chronic Conditions' = AVERAGE(fact_member_year[chronic_count])
 		formatString: 0.00
+		lineageTag: cd3e8d23-90ae-402c-a691-97e8b5e02dc5
 
 	measure 'Top 1% Spend Share' = DIVIDE(CALCULATE([Total Paid], fact_member_year[spend_tier] = "Top 1%"), [Total Paid])
 		formatString: 0.0%
+		lineageTag: a9857843-ce00-4e01-9851-d91915d17e92
 
 	measure 'Top 10% Spend Share' = DIVIDE(CALCULATE([Total Paid], fact_member_year[spend_tier] IN {"Top 1%", "Top 2-5%", "Top 6-10%"}), [Total Paid])
 		formatString: 0.0%
+		lineageTag: 43ab22b8-225e-441d-b3ae-22da33100680
 
 	measure 'Share of Spend' = DIVIDE([Total Paid], CALCULATE([Total Paid], REMOVEFILTERS(dim_spend_tier)))
 		formatString: 0.0%
+		lineageTag: 08672964-3ea4-4152-a71e-2f3fa49435f9
 
 	measure 'Claims Paid' = SUM(fact_claims_month[paid])
 		formatString: $#,0
+		lineageTag: cc30be09-df4d-4ab6-9d7c-db50b780ffe4
 
 	measure 'Claim Count' = SUM(fact_claims_month[claims])
 		formatString: #,0
+		lineageTag: 1018ee86-beb3-45bc-ad01-34aa212e4baf
 
 	measure 'Index Stays' = COUNTROWS(fact_readmission)
 		formatString: #,0
+		lineageTag: bd1452fb-63c9-4eea-93db-ca9ef5ef8e5d
 
-	measure 'Readmissions' = SUM(fact_readmission[readmitted_30d])
+	measure Readmissions = SUM(fact_readmission[readmitted_30d])
 		formatString: #,0
+		lineageTag: 4cfacd78-7f4e-4d7e-ad3f-11626a06b86d
 
 	measure '30-Day Readmission Rate' = DIVIDE([Readmissions], [Index Stays])
 		formatString: 0.0%
+		lineageTag: e10e3d66-7001-4246-8d25-328c0d4142c3
 
 	measure 'Avg Length of Stay' = AVERAGE(fact_readmission[length_of_stay])
 		formatString: #,0.0
+		lineageTag: 0fa24f54-16ce-4cff-afcd-b68e83b42b6e
 
 	measure 'Rx Cost' = SUM(fact_rx_month[total_cost])
 		formatString: $#,0
+		lineageTag: cefb3aad-0763-4084-bb60-883df719d1e4
 
 	measure 'Classified Rx Cost' = CALCULATE([Rx Cost], KEEPFILTERS(fact_rx_month[drug_class] <> "Other / unclassified"))
 		formatString: $#,0
+		lineageTag: 9e557415-0236-496d-9cdd-abacdf310437
 
 	measure 'Rx Fills' = SUM(fact_rx_month[fills])
 		formatString: #,0
+		lineageTag: cdc64aa8-e880-4fa8-8af0-5c5fc51c0bdb
 
 	measure 'Cost per Fill' = DIVIDE([Rx Cost], [Rx Fills])
 		formatString: $#,0.00
+		lineageTag: 7341e7f4-dad8-4857-817c-9e41820be742
 
 	measure 'Patient Pay Share' = DIVIDE(SUM(fact_rx_month[patient_pay]), [Rx Cost])
 		formatString: 0.0%
+		lineageTag: f10520b2-2ffe-4afa-ad38-cb20a6137976
 
 	measure 'Adherence Eligible' = COUNTROWS(fact_adherence)
 		formatString: #,0
+		lineageTag: 654e73e5-220d-491d-9580-a9c7dbda85a3
 
 	measure 'Mean PDC' = AVERAGE(fact_adherence[pdc])
 		formatString: 0.0%
+		lineageTag: 888b552a-7e20-4544-866b-9d138dd0e904
 
 	measure 'Percent Adherent' = AVERAGE(fact_adherence[adherent])
 		formatString: 0.0%
+		lineageTag: 1e3763f3-a220-4d70-a51d-bf6a245a331a
 
 	measure 'Condition Member-Years' = COUNTROWS(fact_condition)
 		formatString: #,0
+		lineageTag: 25090612-6e69-431d-b3dd-0876ad18826f
 
 	measure 'Avg Spend with Condition' = AVERAGE(fact_condition[total_paid])
 		formatString: $#,0
+		lineageTag: 8625145e-f356-447f-bc96-8e4ec9261aaa
 
 	measure 'Scored Members' = COUNTROWS(fact_high_cost)
 		formatString: #,0
+		lineageTag: 3ed5b01b-c488-4920-b4dc-7f6dca360ae4
 
 	measure 'Actual High-Cost Rate' = AVERAGE(fact_high_cost[high_cost_2010])
 		formatString: 0.0%
+		lineageTag: b8c95aa5-b171-4e79-b5a4-97aa57987613
 
 	measure 'Avg 2010 Spend' = AVERAGE(fact_high_cost[paid_2010])
 		formatString: $#,0
+		lineageTag: 3074e483-c2e8-48e8-9e7b-56ec02a1fbb1
 
 	measure 'Feature Importance' = SUM(feature_importance[importance])
 		formatString: 0.0000
+		lineageTag: ce800bfc-0e2b-46b6-b69e-6ca3c36019fa
 
 	column Placeholder
 		dataType: string
 		isHidden
+		lineageTag: 2fd98e02-f4d8-420e-9998-6d79127bb999
 		summarizeBy: none
 		sourceColumn: Placeholder
 
@@ -124,3 +163,4 @@ table _Measures
 				    Source = #table(type table [Placeholder = text], {})
 				in
 				    Source
+

@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_claims_month.dx_chapter",
               "nativeQueryRef": "dx_chapter",
+              "active": true,
               "displayName": "Diagnosis chapter"
             }
           ]

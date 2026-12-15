@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_sex.sex",
               "nativeQueryRef": "sex",
+              "active": true,
               "displayName": "Sex"
             }
           ]

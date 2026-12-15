@@ -28,25 +28,8 @@
               },
               "queryRef": "dim_date.year_month",
               "nativeQueryRef": "year_month",
+              "active": true,
               "displayName": "Month"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Claims Paid"
-                }
-              },
-              "queryRef": "_Measures.Claims Paid",
-              "nativeQueryRef": "Claims Paid"
             }
           ]
         },
@@ -66,6 +49,24 @@
               "queryRef": "fact_claims_month.setting",
               "nativeQueryRef": "setting",
               "displayName": "Setting"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Claims Paid"
+                }
+              },
+              "queryRef": "_Measures.Claims Paid",
+              "nativeQueryRef": "Claims Paid"
             }
           ]
         }

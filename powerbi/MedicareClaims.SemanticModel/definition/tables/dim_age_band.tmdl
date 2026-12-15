@@ -1,16 +1,19 @@
 table dim_age_band
+	lineageTag: 36fb9a1d-3a7c-4fdf-8ade-1de3ed2bad60
 
 	column age_band
 		dataType: string
+		lineageTag: c7e1a389-78e8-4c4a-a751-c6db186fc8b8
 		summarizeBy: none
 		sourceColumn: age_band
 		sortByColumn: sort_order
 
 	column sort_order
 		dataType: int64
+		isHidden
+		lineageTag: 39e7b006-eb5b-46bf-9b8b-04e6fb191605
 		summarizeBy: none
 		sourceColumn: sort_order
-		isHidden
 
 	partition dim_age_band = m
 		mode: import
@@ -19,3 +22,4 @@ table dim_age_band
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_age_band.parquet"))
 				in
 				    Source
+

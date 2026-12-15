@@ -125,7 +125,7 @@ To open it:
 3. Set the `DataFolder` parameter (Transform data > Edit parameters) to your full path to `powerbi\data\`, ending with a backslash.
 4. Refresh.
 
-The project is written by `powerbi/build_pbip.py` from the export schemas. You can regenerate it with your own path:
+The committed files are the copy saved by Power BI Desktop after it opened, refreshed and rendered all four pages. `powerbi/build_pbip.py` writes a fresh copy of the same model and pages from the export schemas, with your own data path:
 
 ```bash
 python powerbi/build_pbip.py --data-folder "D:\\work\\medicare-claims-analytics\\powerbi\\data\\"

@@ -1,16 +1,19 @@
 table dim_spend_tier
+	lineageTag: 1ce58924-2260-4fab-b658-bac1a6b46a36
 
 	column spend_tier
 		dataType: string
+		lineageTag: 1b11808e-ac1d-43d1-b511-5e0894666462
 		summarizeBy: none
 		sourceColumn: spend_tier
 		sortByColumn: sort_order
 
 	column sort_order
 		dataType: int64
+		isHidden
+		lineageTag: 38390bbb-e363-484a-841d-3cdf66ed6b05
 		summarizeBy: none
 		sourceColumn: sort_order
-		isHidden
 
 	partition dim_spend_tier = m
 		mode: import
@@ -19,3 +22,4 @@ table dim_spend_tier
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_spend_tier.parquet"))
 				in
 				    Source
+

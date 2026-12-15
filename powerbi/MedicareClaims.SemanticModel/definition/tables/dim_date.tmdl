@@ -1,34 +1,43 @@
 table dim_date
+	lineageTag: e60c8612-7bb7-4f8d-9eac-1fb24a3cdd16
 
 	column date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 07624ea3-6fef-4ea1-98a2-07c3901ed027
 		summarizeBy: none
 		sourceColumn: date
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column year
 		dataType: int64
+		lineageTag: 8ede65e8-c4d0-44e6-85ee-81746e9beb99
 		summarizeBy: none
 		sourceColumn: year
 
 	column quarter
 		dataType: int64
+		lineageTag: 1dca62de-21f3-4edb-b657-cb74690788c6
 		summarizeBy: none
 		sourceColumn: quarter
 
 	column month_num
 		dataType: int64
+		lineageTag: 3cc62e07-1252-499b-a13b-046fdfed48a9
 		summarizeBy: none
 		sourceColumn: month_num
 
 	column month_name
 		dataType: string
+		lineageTag: b5805f1d-e4e6-4a91-9443-70675934faa5
 		summarizeBy: none
 		sourceColumn: month_name
 		sortByColumn: month_num
 
 	column year_month
 		dataType: string
+		lineageTag: 28c82086-a90b-47ac-87ea-ed1079c0f57d
 		summarizeBy: none
 		sourceColumn: year_month
 
@@ -39,3 +48,4 @@ table dim_date
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet"))
 				in
 				    Source
+

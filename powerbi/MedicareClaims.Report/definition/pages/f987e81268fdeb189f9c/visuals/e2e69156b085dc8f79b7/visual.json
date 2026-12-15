@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_spend_tier.spend_tier",
               "nativeQueryRef": "spend_tier",
+              "active": true,
               "displayName": "Member spend tier"
             }
           ]

@@ -1,17 +1,21 @@
 table dim_state
+	lineageTag: 94cd4c81-08f1-48df-bcd2-4b1545861460
 
 	column state_code
 		dataType: string
+		lineageTag: f4e61954-bd5c-4385-92fb-8a6a45a83ae7
 		summarizeBy: none
 		sourceColumn: state_code
 
 	column state
 		dataType: string
+		lineageTag: a95053ce-4ede-46fa-860c-1c953177dc25
 		summarizeBy: none
 		sourceColumn: state
 
 	column state_abbr
 		dataType: string
+		lineageTag: eb757ab1-79da-462f-9585-43c6c3b338fb
 		summarizeBy: none
 		sourceColumn: state_abbr
 
@@ -22,3 +26,4 @@ table dim_state
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_state.parquet"))
 				in
 				    Source
+

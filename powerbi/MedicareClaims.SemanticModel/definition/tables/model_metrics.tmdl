@@ -1,13 +1,16 @@
 table model_metrics
+	lineageTag: d1dcdaa4-3128-47ba-b550-02b430ec878e
 
 	column sort_order
 		dataType: int64
+		isHidden
+		lineageTag: cf7fa1b1-e223-4d87-a973-4cc662ecd02f
 		summarizeBy: none
 		sourceColumn: sort_order
-		isHidden
 
 	column model
 		dataType: string
+		lineageTag: 055d799b-388c-45f0-8a04-a631fcc4e5f0
 		summarizeBy: none
 		sourceColumn: model
 		sortByColumn: sort_order
@@ -15,24 +18,28 @@ table model_metrics
 	column auroc
 		dataType: double
 		formatString: 0.000
+		lineageTag: 35ee1e6c-be14-44ad-b8a1-11613a240ac6
 		summarizeBy: none
 		sourceColumn: auroc
 
 	column auprc
 		dataType: double
 		formatString: 0.000
+		lineageTag: b4347bb5-f5aa-4fca-9306-a23f2f2a5f02
 		summarizeBy: none
 		sourceColumn: auprc
 
 	column recall_top10
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 350629dc-5907-4010-81da-c3fe26be5104
 		summarizeBy: none
 		sourceColumn: recall_top10
 
 	column spend_captured_top10
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 22a107de-0ed5-4bbb-90ae-1dbf9cc1d83e
 		summarizeBy: none
 		sourceColumn: spend_captured_top10
 
@@ -43,3 +50,4 @@ table model_metrics
 				    Source = Parquet.Document(File.Contents(DataFolder & "high_cost_model_metrics.parquet"))
 				in
 				    Source
+

@@ -61,3 +61,4 @@ relationship r14_fact_high_cost_age_band
 relationship r15_fact_high_cost_sex
 	fromColumn: fact_high_cost.sex
 	toColumn: dim_sex.sex
+

@@ -28,6 +28,7 @@
               },
               "queryRef": "feature_importance.feature_label",
               "nativeQueryRef": "feature_label",
+              "active": true,
               "displayName": "Feature"
             }
           ]

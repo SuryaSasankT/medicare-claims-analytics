@@ -1,38 +1,48 @@
 table fact_rx_month
+	lineageTag: ebebe14f-0892-49b2-a7e2-84af55f9e503
 
 	column month
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		lineageTag: 54d3949c-c0f0-43d5-bfd0-6f52936c665f
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column drug_class
 		dataType: string
+		lineageTag: 3df30abb-2239-45a8-abc5-5e483d3e890b
 		summarizeBy: none
 		sourceColumn: drug_class
 
 	column fills
 		dataType: int64
+		lineageTag: 352aac46-576e-471c-a2a7-26040fc454ee
 		summarizeBy: none
 		sourceColumn: fills
 
 	column members
 		dataType: int64
+		lineageTag: edff436c-e59c-4d9f-a41b-061042daaff2
 		summarizeBy: none
 		sourceColumn: members
 
 	column total_cost
 		dataType: double
+		lineageTag: 4a24f415-e925-401c-a781-5631ce77a21b
 		summarizeBy: none
 		sourceColumn: total_cost
 
 	column patient_pay
 		dataType: double
+		lineageTag: a10429c2-1aec-4233-9a99-1f89469c06d9
 		summarizeBy: none
 		sourceColumn: patient_pay
 
 	column days_supply
 		dataType: double
+		lineageTag: 488de374-8034-4e1b-a7bd-5b1ea0ae92c5
 		summarizeBy: none
 		sourceColumn: days_supply
 
@@ -43,3 +53,4 @@ table fact_rx_month
 				    Source = Parquet.Document(File.Contents(DataFolder & "fact_rx_month.parquet"))
 				in
 				    Source
+

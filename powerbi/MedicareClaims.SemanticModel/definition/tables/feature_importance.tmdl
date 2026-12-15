@@ -1,22 +1,27 @@
 table feature_importance
+	lineageTag: 0c24a1ed-be18-4caf-9c4e-59dd73001d8c
 
 	column feature
 		dataType: string
+		lineageTag: 7f9dc0dd-374b-4e06-b23e-4d17bbdcaf80
 		summarizeBy: none
 		sourceColumn: feature
 
 	column importance
 		dataType: double
+		lineageTag: e937d2ac-e4ff-4df7-879b-1e03b44f3910
 		summarizeBy: none
 		sourceColumn: importance
 
 	column std
 		dataType: double
+		lineageTag: 7030603c-635c-4bbc-8768-dc37f284fda2
 		summarizeBy: none
 		sourceColumn: std
 
 	column feature_label
 		dataType: string
+		lineageTag: 3f4a5518-8307-4734-873e-22ac390248b9
 		summarizeBy: none
 		sourceColumn: feature_label
 
@@ -27,3 +32,4 @@ table feature_importance
 				    Source = Parquet.Document(File.Contents(DataFolder & "high_cost_feature_importance.parquet"))
 				in
 				    Source
+

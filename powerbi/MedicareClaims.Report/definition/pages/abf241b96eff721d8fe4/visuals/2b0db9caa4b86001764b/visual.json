@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_readmission.dx_chapter",
               "nativeQueryRef": "dx_chapter",
+              "active": true,
               "displayName": "Diagnosis chapter"
             }
           ]

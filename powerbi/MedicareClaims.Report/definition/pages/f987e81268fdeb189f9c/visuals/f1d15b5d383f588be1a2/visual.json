@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_state.state",
               "nativeQueryRef": "state",
+              "active": true,
               "displayName": "State"
             }
           ]

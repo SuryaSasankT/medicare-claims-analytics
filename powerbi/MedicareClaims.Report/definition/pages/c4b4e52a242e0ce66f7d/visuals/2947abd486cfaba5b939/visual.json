@@ -28,6 +28,7 @@
               },
               "queryRef": "fact_high_cost.risk_decile",
               "nativeQueryRef": "risk_decile",
+              "active": true,
               "displayName": "Predicted risk decile"
             }
           ]

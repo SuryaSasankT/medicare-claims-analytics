@@ -1,12 +1,15 @@
 table dim_year
+	lineageTag: 5f7f2f47-908b-4ca0-9473-fe254a57ac88
 
 	column year
 		dataType: int64
+		lineageTag: b015add6-caee-49b0-96a6-629004be8c15
 		summarizeBy: none
 		sourceColumn: year
 
 	column year_label
 		dataType: string
+		lineageTag: 1895a91e-904d-4c24-ae98-04b78f7f7f76
 		summarizeBy: none
 		sourceColumn: year_label
 
@@ -17,3 +20,4 @@ table dim_year
 				    Source = Parquet.Document(File.Contents(DataFolder & "dim_year.parquet"))
 				in
 				    Source
+
