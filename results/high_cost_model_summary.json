@@ -1,0 +1,6 @@
+{
+  "train_members": 114618,
+  "test_members": 112845,
+  "train_positive_rate": 0.1000889912579176,
+  "test_positive_rate": 0.10005760113429926
+}
