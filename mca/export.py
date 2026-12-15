@@ -39,6 +39,17 @@ SSA_STATES = {
 
 EXPORT_DIR = config.ROOT / "powerbi" / "data"
 
+FEATURE_LABELS = {
+    "log_op_paid": "Outpatient spend", "log_ip_paid": "Inpatient spend", "log_prof_paid": "Professional spend",
+    "log_rx_paid": "Part D spend", "log_total_paid": "Total spend", "prof_claims": "Professional claims",
+    "ip_stays": "Inpatient stays", "ed_visits": "ED visits", "rx_fills": "Part D fills",
+    "readmissions": "Readmissions", "chronic_count": "Chronic condition count", "medical_months": "Medical months",
+    "rx_months": "Part D months", "hmo_months": "HMO months", "rx_classes": "Drug classes filled",
+    "rx_ingredients": "Distinct ingredients", "age": "Age", "female": "Female", "esrd": "ESRD",
+    "race_black": "Race: Black", "race_hispanic": "Race: Hispanic", "race_other": "Race: Other",
+    **{c.lower(): f"Condition: {label}" for c, label in config.CHRONIC.items()},
+}
+
 
 def _states(con) -> None:
     df = pd.DataFrame([(k, v[0], v[1]) for k, v in SSA_STATES.items()], columns=["state_code", "state", "state_abbr"])
@@ -96,6 +107,9 @@ SELECT year::BIGINT AS year, member_id, condition, total_paid FROM (
     "dim_age_band": """
 SELECT * FROM (VALUES ('Under 65', 1), ('65-74', 2), ('75-84', 3), ('85+', 4)) t(age_band, sort_order)""",
     "dim_sex": "SELECT * FROM (VALUES ('Female'), ('Male')) t(sex)",
+    "dim_spend_tier": """
+SELECT * FROM (VALUES ('Top 1%', 1), ('Top 2-5%', 2), ('Top 6-10%', 3), ('Top 11-50%', 4), ('Bottom 50%', 5))
+  t(spend_tier, sort_order)""",
 }
 
 
@@ -111,10 +125,17 @@ def run(con, out: Path = EXPORT_DIR) -> dict[str, int]:
         sql = q.format(chronic=chronic, chronic_names=chronic_names, chapter=chapter_sql("c.primary_dx"))
         path = out / f"{name}.parquet"
         con.execute(f"COPY ({sql}) TO '{path.as_posix()}' (FORMAT parquet, COMPRESSION snappy)")
-        sizes[name] = con.execute(f"SELECT count(*) FROM read_parquet('{path.as_posix()}')").fetchone()[0]
-    for f in ("high_cost_model_metrics", "high_cost_feature_importance"):
+        sizes[name] = con.execute(f"SELECT count(*) FROM read_parquet('{path.as_posix()}')").fetchall()[0][0]
+    labels = pd.DataFrame(list(FEATURE_LABELS.items()), columns=["feature", "feature_label"])
+    con.register("feature_labels", labels)
+    extra = {
+        "high_cost_model_metrics": "SELECT row_number() OVER () AS sort_order, * FROM read_csv('{src}')",
+        "high_cost_feature_importance": "SELECT f.*, coalesce(l.feature_label, f.feature) AS feature_label "
+                                        "FROM read_csv('{src}') f LEFT JOIN feature_labels l USING (feature)",
+    }
+    for f, q in extra.items():
         src = config.RESULTS_DIR / f"{f}.csv"
         if src.exists():
-            con.execute(f"COPY (SELECT * FROM read_csv('{src.as_posix()}')) TO "
+            con.execute(f"COPY ({q.format(src=src.as_posix())}) TO "
                         f"'{(out / f'{f}.parquet').as_posix()}' (FORMAT parquet, COMPRESSION snappy)")
     return sizes

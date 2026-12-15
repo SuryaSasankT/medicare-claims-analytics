@@ -21,6 +21,7 @@ The data is synthetic. CMS states that it has very limited inferential research 
 | Cost and utilization measures | `mca/metrics.py` | `readmission`, `member_year`, PMPM, cost concentration, admits and ED visits per 1,000 |
 | High-cost member model | `mca/model.py` | `high_cost_scores`, metrics, permutation importance |
 | BI export | `mca/export.py` | Parquet star schema in `powerbi/data/` |
+| Interactive dashboard | `app/streamlit_app.py` | Cost, utilization, pharmacy and model tabs with year, age, sex and state filters |
 
 ## Method notes
 
@@ -101,11 +102,19 @@ python -m mca.pipeline                  # load, measures, model, exports (~2 min
 python -m pytest -q tests
 ```
 
+Then open the dashboard:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
 RxNav responses are cached in `data/cache/rxnav.json`, so reruns are fast. Use `--skip-load` and `--skip-rxnav` to reuse an existing database.
 
 ## Layout
 
 ```
+app/
+  streamlit_app.py  interactive dashboard on the Parquet exports
 mca/
   config.py      paths, sources, measure settings
   download.py    fetch and unzip one DE-SynPUF sample
