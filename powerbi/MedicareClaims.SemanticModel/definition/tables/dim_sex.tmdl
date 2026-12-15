@@ -1,0 +1,14 @@
+table dim_sex
+
+	column sex
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sex
+
+	partition dim_sex = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_sex.parquet"))
+				in
+				    Source

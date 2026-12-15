@@ -1,0 +1,60 @@
+table fact_claims_month
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month
+
+	column setting
+		dataType: string
+		summarizeBy: none
+		sourceColumn: setting
+
+	column dx_chapter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dx_chapter
+
+	column state_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column sex
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sex
+
+	column claims
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: claims
+
+	column members
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: members
+
+	column paid
+		dataType: double
+		summarizeBy: none
+		sourceColumn: paid
+
+	column member_resp
+		dataType: double
+		summarizeBy: none
+		sourceColumn: member_resp
+
+	partition fact_claims_month = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_claims_month.parquet"))
+				in
+				    Source

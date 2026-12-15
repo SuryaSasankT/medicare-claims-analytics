@@ -4,5 +4,6 @@ __pycache__/
 data/
 *.duckdb
 *.wal
-powerbi/
+powerbi/data/
+**/.pbi/
 .DS_Store

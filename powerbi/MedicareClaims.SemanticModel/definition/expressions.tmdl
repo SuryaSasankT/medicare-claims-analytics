@@ -1,0 +1,3 @@
+expression DataFolder = "C:\medicare-claims-analytics\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

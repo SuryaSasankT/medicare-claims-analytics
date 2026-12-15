@@ -1,0 +1,24 @@
+table dim_state
+
+	column state_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_code
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column state_abbr
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_state.parquet"))
+				in
+				    Source

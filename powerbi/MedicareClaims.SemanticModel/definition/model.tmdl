@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref cultureInfo en-US
+
+ref table _Measures
+ref table fact_member_year
+ref table fact_claims_month
+ref table fact_rx_month
+ref table fact_adherence
+ref table fact_readmission
+ref table fact_condition
+ref table fact_high_cost
+ref table dim_year
+ref table dim_date
+ref table dim_state
+ref table dim_age_band
+ref table dim_sex
+ref table dim_spend_tier
+ref table model_metrics
+ref table feature_importance

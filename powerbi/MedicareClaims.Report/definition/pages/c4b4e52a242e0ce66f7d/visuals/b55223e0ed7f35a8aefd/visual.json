@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b55223e0ed7f35a8aefd",
+  "position": {
+    "x": 852,
+    "y": 145,
+    "z": 22,
+    "height": 88,
+    "width": 406,
+    "tabOrder": 22
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg 2010 Spend"
+                }
+              },
+              "queryRef": "_Measures.Avg 2010 Spend",
+              "nativeQueryRef": "Avg 2010 Spend"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

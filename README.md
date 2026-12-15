@@ -21,6 +21,7 @@ The data is synthetic. CMS states that it has very limited inferential research 
 | Cost and utilization measures | `mca/metrics.py` | `readmission`, `member_year`, PMPM, cost concentration, admits and ED visits per 1,000 |
 | High-cost member model | `mca/model.py` | `high_cost_scores`, metrics, permutation importance |
 | BI export | `mca/export.py` | Parquet star schema in `powerbi/data/` |
+| Power BI report | `powerbi/MedicareClaims.pbip` | 4-page report on a star-schema model with 40 DAX measures |
 | Interactive dashboard | `app/streamlit_app.py` | Cost, utilization, pharmacy and model tabs with year, age, sex and state filters |
 
 ## Method notes
@@ -108,6 +109,28 @@ Then open the dashboard:
 streamlit run app/streamlit_app.py
 ```
 
+### Power BI
+
+`powerbi/MedicareClaims.pbip` is a Power BI project (TMDL model and PBIR report, readable as text). It has four pages:
+
+- **Cost Overview:** PMPM by service and year, spend by diagnosis chapter, and share of spend by member tier.
+- **Utilization:** monthly spend by setting, readmission rate by diagnosis chapter, and spend per chronic condition.
+- **Pharmacy:** adherence by star-measure class, and cost by therapeutic class.
+- **High-Cost Model:** model comparison, actual high-cost rate by risk decile, and feature importance.
+
+To open it:
+
+1. Run the pipeline so `powerbi/data/` has the Parquet exports.
+2. Open `MedicareClaims.pbip` in Power BI Desktop.
+3. Set the `DataFolder` parameter (Transform data > Edit parameters) to your full path to `powerbi\data\`, ending with a backslash.
+4. Refresh.
+
+The project is written by `powerbi/build_pbip.py` from the export schemas. You can regenerate it with your own path:
+
+```bash
+python powerbi/build_pbip.py --data-folder "D:\\work\\medicare-claims-analytics\\powerbi\\data\\"
+```
+
 RxNav responses are cached in `data/cache/rxnav.json`, so reruns are fast. Use `--skip-load` and `--skip-rxnav` to reuse an existing database.
 
 ## Layout
@@ -115,6 +138,9 @@ RxNav responses are cached in `data/cache/rxnav.json`, so reruns are fast. Use `
 ```
 app/
   streamlit_app.py  interactive dashboard on the Parquet exports
+powerbi/
+  MedicareClaims.pbip, *.Report, *.SemanticModel   Power BI project
+  build_pbip.py     generates the model and report pages
 mca/
   config.py      paths, sources, measure settings
   download.py    fetch and unzip one DE-SynPUF sample

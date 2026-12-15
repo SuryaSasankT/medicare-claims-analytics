@@ -1,0 +1,45 @@
+table model_metrics
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+		isHidden
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+		sortByColumn: sort_order
+
+	column auroc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: auroc
+
+	column auprc
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: auprc
+
+	column recall_top10
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: recall_top10
+
+	column spend_captured_top10
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: spend_captured_top10
+
+	partition model_metrics = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "high_cost_model_metrics.parquet"))
+				in
+				    Source

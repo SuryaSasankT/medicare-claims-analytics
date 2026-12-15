@@ -1,0 +1,29 @@
+table feature_importance
+
+	column feature
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature
+
+	column importance
+		dataType: double
+		summarizeBy: none
+		sourceColumn: importance
+
+	column std
+		dataType: double
+		summarizeBy: none
+		sourceColumn: std
+
+	column feature_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: feature_label
+
+	partition feature_importance = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "high_cost_feature_importance.parquet"))
+				in
+				    Source

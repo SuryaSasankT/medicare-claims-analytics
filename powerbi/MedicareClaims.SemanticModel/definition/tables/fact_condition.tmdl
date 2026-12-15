@@ -1,0 +1,29 @@
+table fact_condition
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column member_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: member_id
+
+	column condition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: condition
+
+	column total_paid
+		dataType: double
+		summarizeBy: none
+		sourceColumn: total_paid
+
+	partition fact_condition = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_condition.parquet"))
+				in
+				    Source

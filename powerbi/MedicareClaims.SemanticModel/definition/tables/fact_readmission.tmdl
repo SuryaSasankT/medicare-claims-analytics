@@ -1,0 +1,66 @@
+table fact_readmission
+
+	column claim_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column member_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: member_id
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column admit_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: admit_date
+
+	column discharge_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: discharge_date
+
+	column length_of_stay
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: length_of_stay
+
+	column paid
+		dataType: double
+		summarizeBy: none
+		sourceColumn: paid
+
+	column drg
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drg
+
+	column primary_dx
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_dx
+
+	column dx_chapter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dx_chapter
+
+	column readmitted_30d
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: readmitted_30d
+
+	partition fact_readmission = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_readmission.parquet"))
+				in
+				    Source

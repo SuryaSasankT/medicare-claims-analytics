@@ -1,0 +1,45 @@
+table fact_rx_month
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month
+
+	column drug_class
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drug_class
+
+	column fills
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fills
+
+	column members
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: members
+
+	column total_cost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	column patient_pay
+		dataType: double
+		summarizeBy: none
+		sourceColumn: patient_pay
+
+	column days_supply
+		dataType: double
+		summarizeBy: none
+		sourceColumn: days_supply
+
+	partition fact_rx_month = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_rx_month.parquet"))
+				in
+				    Source

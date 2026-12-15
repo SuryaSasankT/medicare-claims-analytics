@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7bdf4700605ab4f85a54",
+  "position": {
+    "x": 1060,
+    "y": 145,
+    "z": 25,
+    "height": 88,
+    "width": 198,
+    "tabOrder": 25
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top 10% Spend Share"
+                }
+              },
+              "queryRef": "_Measures.Top 10% Spend Share",
+              "nativeQueryRef": "Top 10% Spend Share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

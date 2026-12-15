@@ -1,0 +1,19 @@
+table dim_year
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column year_label
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_label
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_year.parquet"))
+				in
+				    Source

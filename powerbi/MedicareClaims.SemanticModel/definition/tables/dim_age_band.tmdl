@@ -1,0 +1,21 @@
+table dim_age_band
+
+	column age_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: age_band
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sort_order
+		isHidden
+
+	partition dim_age_band = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_age_band.parquet"))
+				in
+				    Source

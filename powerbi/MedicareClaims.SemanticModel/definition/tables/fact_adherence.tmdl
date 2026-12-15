@@ -1,0 +1,39 @@
+table fact_adherence
+
+	column member_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: member_id
+
+	column year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: year
+
+	column drug_class
+		dataType: string
+		summarizeBy: none
+		sourceColumn: drug_class
+
+	column fills
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: fills
+
+	column pdc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pdc
+
+	column adherent
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: adherent
+
+	partition fact_adherence = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_adherence.parquet"))
+				in
+				    Source

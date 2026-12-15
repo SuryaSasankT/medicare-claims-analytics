@@ -1,0 +1,126 @@
+table _Measures
+
+	measure 'Members' = DISTINCTCOUNT(fact_member_year[member_id])
+		formatString: #,0
+
+	measure 'Member Months' = SUM(fact_member_year[medical_months])
+		formatString: #,0
+
+	measure 'Rx Member Months' = SUM(fact_member_year[rx_months])
+		formatString: #,0
+
+	measure 'Total Paid' = SUM(fact_member_year[total_paid])
+		formatString: $#,0
+
+	measure 'Medical Paid' = SUM(fact_member_year[medical_paid])
+		formatString: $#,0
+
+	measure 'Rx Paid' = SUM(fact_member_year[rx_paid])
+		formatString: $#,0
+
+	measure 'Medical PMPM' = DIVIDE([Medical Paid], [Member Months])
+		formatString: $#,0.00
+
+	measure 'Inpatient PMPM' = DIVIDE(SUM(fact_member_year[ip_paid]), [Member Months])
+		formatString: $#,0.00
+
+	measure 'Outpatient PMPM' = DIVIDE(SUM(fact_member_year[op_paid]), [Member Months])
+		formatString: $#,0.00
+
+	measure 'Professional PMPM' = DIVIDE(SUM(fact_member_year[prof_paid]), [Member Months])
+		formatString: $#,0.00
+
+	measure 'Rx PMPM' = DIVIDE([Rx Paid], [Rx Member Months])
+		formatString: $#,0.00
+
+	measure 'Admits per 1,000' = DIVIDE(SUM(fact_member_year[ip_stays]) * 12000, [Member Months])
+		formatString: #,0.0
+
+	measure 'ED Visits per 1,000' = DIVIDE(SUM(fact_member_year[ed_visits]) * 12000, [Member Months])
+		formatString: #,0.0
+
+	measure 'Avg Chronic Conditions' = AVERAGE(fact_member_year[chronic_count])
+		formatString: 0.00
+
+	measure 'Top 1% Spend Share' = DIVIDE(CALCULATE([Total Paid], fact_member_year[spend_tier] = "Top 1%"), [Total Paid])
+		formatString: 0.0%
+
+	measure 'Top 10% Spend Share' = DIVIDE(CALCULATE([Total Paid], fact_member_year[spend_tier] IN {"Top 1%", "Top 2-5%", "Top 6-10%"}), [Total Paid])
+		formatString: 0.0%
+
+	measure 'Share of Spend' = DIVIDE([Total Paid], CALCULATE([Total Paid], REMOVEFILTERS(dim_spend_tier)))
+		formatString: 0.0%
+
+	measure 'Claims Paid' = SUM(fact_claims_month[paid])
+		formatString: $#,0
+
+	measure 'Claim Count' = SUM(fact_claims_month[claims])
+		formatString: #,0
+
+	measure 'Index Stays' = COUNTROWS(fact_readmission)
+		formatString: #,0
+
+	measure 'Readmissions' = SUM(fact_readmission[readmitted_30d])
+		formatString: #,0
+
+	measure '30-Day Readmission Rate' = DIVIDE([Readmissions], [Index Stays])
+		formatString: 0.0%
+
+	measure 'Avg Length of Stay' = AVERAGE(fact_readmission[length_of_stay])
+		formatString: #,0.0
+
+	measure 'Rx Cost' = SUM(fact_rx_month[total_cost])
+		formatString: $#,0
+
+	measure 'Classified Rx Cost' = CALCULATE([Rx Cost], KEEPFILTERS(fact_rx_month[drug_class] <> "Other / unclassified"))
+		formatString: $#,0
+
+	measure 'Rx Fills' = SUM(fact_rx_month[fills])
+		formatString: #,0
+
+	measure 'Cost per Fill' = DIVIDE([Rx Cost], [Rx Fills])
+		formatString: $#,0.00
+
+	measure 'Patient Pay Share' = DIVIDE(SUM(fact_rx_month[patient_pay]), [Rx Cost])
+		formatString: 0.0%
+
+	measure 'Adherence Eligible' = COUNTROWS(fact_adherence)
+		formatString: #,0
+
+	measure 'Mean PDC' = AVERAGE(fact_adherence[pdc])
+		formatString: 0.0%
+
+	measure 'Percent Adherent' = AVERAGE(fact_adherence[adherent])
+		formatString: 0.0%
+
+	measure 'Condition Member-Years' = COUNTROWS(fact_condition)
+		formatString: #,0
+
+	measure 'Avg Spend with Condition' = AVERAGE(fact_condition[total_paid])
+		formatString: $#,0
+
+	measure 'Scored Members' = COUNTROWS(fact_high_cost)
+		formatString: #,0
+
+	measure 'Actual High-Cost Rate' = AVERAGE(fact_high_cost[high_cost_2010])
+		formatString: 0.0%
+
+	measure 'Avg 2010 Spend' = AVERAGE(fact_high_cost[paid_2010])
+		formatString: $#,0
+
+	measure 'Feature Importance' = SUM(feature_importance[importance])
+		formatString: 0.0000
+
+	column Placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source

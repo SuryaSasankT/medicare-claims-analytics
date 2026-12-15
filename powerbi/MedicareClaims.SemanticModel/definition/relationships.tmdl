@@ -1,0 +1,63 @@
+relationship r00_fact_member_year_year
+	fromColumn: fact_member_year.year
+	toColumn: dim_year.year
+
+relationship r01_fact_member_year_state_code
+	fromColumn: fact_member_year.state_code
+	toColumn: dim_state.state_code
+
+relationship r02_fact_member_year_age_band
+	fromColumn: fact_member_year.age_band
+	toColumn: dim_age_band.age_band
+
+relationship r03_fact_member_year_sex
+	fromColumn: fact_member_year.sex
+	toColumn: dim_sex.sex
+
+relationship r04_fact_member_year_spend_tier
+	fromColumn: fact_member_year.spend_tier
+	toColumn: dim_spend_tier.spend_tier
+
+relationship r05_fact_claims_month_month
+	fromColumn: fact_claims_month.month
+	toColumn: dim_date.date
+
+relationship r06_fact_claims_month_state_code
+	fromColumn: fact_claims_month.state_code
+	toColumn: dim_state.state_code
+
+relationship r07_fact_claims_month_age_band
+	fromColumn: fact_claims_month.age_band
+	toColumn: dim_age_band.age_band
+
+relationship r08_fact_claims_month_sex
+	fromColumn: fact_claims_month.sex
+	toColumn: dim_sex.sex
+
+relationship r09_fact_rx_month_month
+	fromColumn: fact_rx_month.month
+	toColumn: dim_date.date
+
+relationship r10_dim_date_year
+	fromColumn: dim_date.year
+	toColumn: dim_year.year
+
+relationship r11_fact_adherence_year
+	fromColumn: fact_adherence.year
+	toColumn: dim_year.year
+
+relationship r12_fact_readmission_year
+	fromColumn: fact_readmission.year
+	toColumn: dim_year.year
+
+relationship r13_fact_condition_year
+	fromColumn: fact_condition.year
+	toColumn: dim_year.year
+
+relationship r14_fact_high_cost_age_band
+	fromColumn: fact_high_cost.age_band
+	toColumn: dim_age_band.age_band
+
+relationship r15_fact_high_cost_sex
+	fromColumn: fact_high_cost.sex
+	toColumn: dim_sex.sex
